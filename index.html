@@ -1,1 +1,961 @@
-.
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <!-- Pengaturan Viewport optimal untuk semua perangkat (Mobile, Tablet, Desktop, Notch iOS) -->
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=5.0, viewport-fit=cover">
+    <meta name="theme-color" content="#7dd3fc">
+    <title>Dimas Alfarisky L. (@dimsky_ld)</title>
+
+    <!-- Google Fonts: 'Fredoka' (fun & bulat untuk nama) & 'Plus Jakarta Sans' (bersih untuk teks & kutipan) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:ital,wght@0,400;0,500;0,600;0,700;1,400;1,500&display=swap" rel="stylesheet">
+
+    <style>
+        /* =========================================================================
+           1. RESET & VARIABEL DESAIN (iOS LIQUID GLASS & SKY THEME)
+           ========================================================================= */
+        :root {
+            --sky-top: #56b4f9;
+            --sky-mid: #93d5fc;
+            --sky-bottom: #e0f2fe;
+            --sky-glow: #fef08a;
+
+            --text-primary: #0c243c;
+            --text-secondary: #2c5278;
+            --accent-blue: #0284c7;
+
+            --ease-liquid: cubic-bezier(0.22, 1, 0.36, 1);
+            --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+        }
+
+        *, *::before, *::after {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            -webkit-tap-highlight-color: transparent;
+        }
+
+        html {
+            font-size: 16px;
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: 'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+            color: var(--text-primary);
+            min-height: 100vh;
+            min-height: 100svh;
+            min-height: 100dvh;
+            width: 100%;
+            overflow-x: hidden;
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            padding:
+                max(1.5rem, env(safe-area-inset-top))
+                max(1.1rem, env(safe-area-inset-right))
+                max(1.5rem, env(safe-area-inset-bottom))
+                max(1.1rem, env(safe-area-inset-left));
+            background: linear-gradient(165deg, var(--sky-top) 0%, var(--sky-mid) 48%, var(--sky-bottom) 100%);
+        }
+
+        /* =========================================================================
+           2. LATAR BELAKANG LANGIT (AWAN MELAYANG & KILAU CAHAYA MATAHARI)
+           ========================================================================= */
+        .sky-backdrop {
+            position: fixed;
+            inset: 0;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+
+        /* Aura Matahari Lembut di Kanan Atas */
+        .sun-aura {
+            position: absolute;
+            top: -12%;
+            right: -10%;
+            width: min(72vw, 540px);
+            height: min(72vw, 540px);
+            border-radius: 50%;
+            background: radial-gradient(
+                circle,
+                rgba(255, 253, 230, 0.92) 0%,
+                rgba(254, 240, 138, 0.45) 35%,
+                rgba(186, 230, 253, 0) 72%
+            );
+            filter: blur(18px);
+            animation: sunPulse 9s ease-in-out infinite alternate;
+        }
+
+        @keyframes sunPulse {
+            0% { transform: scale(1) translate(0, 0); opacity: 0.88; }
+            100% { transform: scale(1.08) translate(-12px, 10px); opacity: 1; }
+        }
+
+        /* Bentuk Awan Putih Lembut */
+        .cloud {
+            position: absolute;
+            background: linear-gradient(180deg, rgba(255, 255, 255, 0.92) 0%, rgba(255, 255, 255, 0.45) 100%);
+            border-radius: 9999px;
+            filter: blur(14px);
+            will-change: transform;
+        }
+
+        .cloud::before,
+        .cloud::after {
+            content: '';
+            position: absolute;
+            background: inherit;
+            border-radius: 50%;
+        }
+
+        .cloud-1 {
+            top: 9%;
+            left: -15%;
+            width: clamp(210px, 38vw, 380px);
+            height: clamp(64px, 11vw, 110px);
+            opacity: 0.82;
+            animation: driftRight 48s linear infinite;
+        }
+        .cloud-1::before { width: 52%; height: 155%; top: -72%; left: 16%; }
+        .cloud-1::after { width: 42%; height: 125%; top: -48%; right: 16%; }
+
+        .cloud-2 {
+            top: 44%;
+            right: -18%;
+            width: clamp(240px, 44vw, 440px);
+            height: clamp(72px, 13vw, 125px);
+            opacity: 0.65;
+            animation: driftLeft 62s linear infinite;
+        }
+        .cloud-2::before { width: 48%; height: 150%; top: -68%; left: 22%; }
+        .cloud-2::after { width: 45%; height: 130%; top: -50%; right: 14%; }
+
+        .cloud-3 {
+            bottom: 12%;
+            left: -12%;
+            width: clamp(260px, 48vw, 480px);
+            height: clamp(78px, 14vw, 135px);
+            opacity: 0.72;
+            animation: driftRight 56s linear infinite;
+            animation-delay: -18s;
+        }
+        .cloud-3::before { width: 50%; height: 145%; top: -62%; left: 18%; }
+        .cloud-3::after { width: 40%; height: 120%; top: -44%; right: 18%; }
+
+        @keyframes driftRight {
+            0% { transform: translateX(-25vw); }
+            100% { transform: translateX(125vw); }
+        }
+
+        @keyframes driftLeft {
+            0% { transform: translateX(25vw); }
+            100% { transform: translateX(-125vw); }
+        }
+
+        /* Partikel Kilau Cahaya Langit */
+        .glint {
+            position: absolute;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: rgba(255, 255, 255, 0.9);
+            box-shadow: 0 0 12px 3px rgba(255, 255, 255, 0.8);
+            animation: twinkle 4.5s ease-in-out infinite;
+        }
+        .glint:nth-child(5) { top: 18%; left: 22%; animation-delay: 0s; }
+        .glint:nth-child(6) { top: 28%; right: 24%; animation-delay: 1.4s; }
+        .glint:nth-child(7) { bottom: 26%; left: 18%; animation-delay: 2.6s; }
+        .glint:nth-child(8) { bottom: 32%; right: 20%; animation-delay: 3.5s; }
+
+        @keyframes twinkle {
+            0%, 100% { opacity: 0.15; transform: scale(0.75); }
+            50% { opacity: 0.95; transform: scale(1.35); }
+        }
+
+        /* =========================================================================
+           3. KARTU UTAMA PROFIL (iOS LIQUID GLASS PANEL)
+           ========================================================================= */
+        .main-wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 460px;
+            margin: auto 0;
+            animation: cardEntrance 0.95s var(--ease-liquid) both;
+        }
+
+        @keyframes cardEntrance {
+            0% {
+                opacity: 0;
+                transform: translateY(26px) scale(0.96);
+            }
+            100% {
+                opacity: 1;
+                transform: translateY(0) scale(1);
+            }
+        }
+
+        .liquid-card {
+            position: relative;
+            width: 100%;
+            padding: clamp(1.75rem, 5vw, 2.45rem) clamp(1.25rem, 4.5vw, 2rem);
+            border-radius: 36px;
+            text-align: center;
+            /* Lapisan Kaca Cair iOS */
+            background: rgba(255, 255, 255, 0.52);
+            background: linear-gradient(
+                145deg,
+                rgba(255, 255, 255, 0.68) 0%,
+                rgba(255, 255, 255, 0.34) 55%,
+                rgba(255, 255, 255, 0.48) 100%
+            );
+            backdrop-filter: blur(26px) saturate(185%);
+            -webkit-backdrop-filter: blur(26px) saturate(185%);
+            /* Pantulan Cahaya Specular di Tepi Kaca */
+            border-top: 1.5px solid rgba(255, 255, 255, 0.95);
+            border-left: 1.5px solid rgba(255, 255, 255, 0.85);
+            border-right: 1px solid rgba(255, 255, 255, 0.42);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+            box-shadow:
+                0 24px 48px -12px rgba(12, 58, 108, 0.16),
+                0 8px 20px -6px rgba(12, 58, 108, 0.08),
+                inset 0 2px 18px rgba(255, 255, 255, 0.85);
+            overflow: hidden;
+        }
+
+        /* Kilau Diagonal Halus di Permukaan Kartu */
+        .liquid-card::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(
+                circle at 30% 20%,
+                rgba(255, 255, 255, 0.42) 0%,
+                rgba(255, 255, 255, 0) 55%
+            );
+            pointer-events: none;
+        }
+
+        /* Emblem Awan Mini di Atas Nama */
+        .sky-emblem {
+            display: inline-flex;
+            align-items: center;
+            justify-content: center;
+            width: 62px;
+            height: 62px;
+            margin-bottom: 0.95rem;
+            border-radius: 22px;
+            color: #0284c7;
+            background: linear-gradient(145deg, rgba(255, 255, 255, 0.88), rgba(255, 255, 255, 0.42));
+            border-top: 1.5px solid rgba(255, 255, 255, 0.98);
+            border-left: 1.5px solid rgba(255, 255, 255, 0.9);
+            box-shadow:
+                0 10px 22px -6px rgba(2, 132, 199, 0.22),
+                inset 0 2px 8px rgba(255, 255, 255, 0.9);
+            animation: floatEmblem 4.2s ease-in-out infinite;
+        }
+
+        @keyframes floatEmblem {
+            0%, 100% { transform: translateY(0px) rotate(0deg); }
+            50% { transform: translateY(-5px) rotate(2deg); }
+        }
+
+        /* Nama Besar dengan Font Fun ('Fredoka') */
+        .profile-name {
+            font-family: 'Fredoka', 'Plus Jakarta Sans', sans-serif;
+            font-size: clamp(1.72rem, 6.2vw, 2.28rem);
+            font-weight: 700;
+            line-height: 1.18;
+            letter-spacing: -0.01em;
+            color: #0b2540;
+            text-shadow: 0 2px 10px rgba(255, 255, 255, 0.75);
+            margin-bottom: 0.55rem;
+        }
+
+        /* Kapsul Username "dimsky_ld" */
+        .username-pill {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.45rem;
+            padding: 0.36rem 1rem;
+            margin-bottom: 1.65rem;
+            border-radius: 9999px;
+            font-size: clamp(0.86rem, 3.3vw, 0.96rem);
+            font-weight: 600;
+            letter-spacing: 0.01em;
+            color: var(--text-secondary);
+            background: rgba(255, 255, 255, 0.62);
+            border: 1px solid rgba(255, 255, 255, 0.88);
+            box-shadow:
+                0 4px 12px rgba(14, 65, 118, 0.07),
+                inset 0 1px 4px rgba(255, 255, 255, 0.9);
+        }
+
+        .status-dot {
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background: #38bdf8;
+            box-shadow: 0 0 8px #38bdf8;
+            animation: pulseDot 2.4s ease-in-out infinite;
+        }
+
+        @keyframes pulseDot {
+            0%, 100% { transform: scale(1); opacity: 0.85; }
+            50% { transform: scale(1.3); opacity: 1; }
+        }
+
+        /* =========================================================================
+           4. TOMBOL TAUTAN MEDIA SOSIAL (iOS LIQUID GLASS BUTTONS)
+           ========================================================================= */
+        .links-list {
+            display: flex;
+            flex-direction: column;
+            gap: 0.85rem;
+            width: 100%;
+        }
+
+        .liquid-link-btn {
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            min-height: 62px;
+            padding: 0.78rem 1.05rem;
+            border-radius: 22px;
+            text-decoration: none;
+            color: var(--text-primary);
+            background: linear-gradient(
+                135deg,
+                rgba(255, 255, 255, 0.76) 0%,
+                rgba(255, 255, 255, 0.38) 100%
+            );
+            backdrop-filter: blur(18px) saturate(180%);
+            -webkit-backdrop-filter: blur(18px) saturate(180%);
+            border-top: 1.5px solid rgba(255, 255, 255, 0.96);
+            border-left: 1.5px solid rgba(255, 255, 255, 0.88);
+            border-right: 1px solid rgba(255, 255, 255, 0.42);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.42);
+            box-shadow:
+                0 10px 22px -6px rgba(14, 65, 118, 0.11),
+                inset 0 2px 10px rgba(255, 255, 255, 0.85);
+            overflow: hidden;
+            transition:
+                transform 0.42s var(--ease-spring),
+                box-shadow 0.38s var(--ease-liquid),
+                background 0.38s var(--ease-liquid);
+        }
+
+        /* Kilau Cahaya Menyapu Saat Hover */
+        .liquid-link-btn::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -120%;
+            width: 75%;
+            height: 100%;
+            background: linear-gradient(
+                90deg,
+                rgba(255, 255, 255, 0) 0%,
+                rgba(255, 255, 255, 0.65) 50%,
+                rgba(255, 255, 255, 0) 100%
+            );
+            transform: skewX(-22deg);
+            transition: left 0.65s var(--ease-liquid);
+            pointer-events: none;
+        }
+
+        @media (hover: hover) {
+            .liquid-link-btn:hover {
+                transform: translateY(-3px) scale(1.015);
+                background: linear-gradient(
+                    135deg,
+                    rgba(255, 255, 255, 0.9) 0%,
+                    rgba(255, 255, 255, 0.56) 100%
+                );
+                box-shadow:
+                    0 16px 30px -8px rgba(2, 132, 199, 0.22),
+                    inset 0 2px 12px rgba(255, 255, 255, 0.95);
+            }
+
+            .liquid-link-btn:hover::after {
+                left: 145%;
+            }
+
+            .liquid-link-btn:hover .btn-arrow {
+                transform: translateX(4px);
+                background: rgba(2, 132, 199, 0.14);
+                color: #0284c7;
+            }
+        }
+
+        .liquid-link-btn:active {
+            transform: scale(0.975);
+            transition-duration: 0.14s;
+        }
+
+        .btn-left {
+            display: flex;
+            align-items: center;
+            gap: 0.9rem;
+            text-align: left;
+            min-width: 0;
+        }
+
+        .btn-icon-box {
+            flex-shrink: 0;
+            width: 42px;
+            height: 42px;
+            border-radius: 14px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #ffffff;
+            box-shadow:
+                0 6px 14px -3px rgba(14, 65, 118, 0.2),
+                inset 0 1.5px 4px rgba(255, 255, 255, 0.65);
+        }
+
+        .btn-icon-box svg {
+            width: 21px;
+            height: 21px;
+        }
+
+        /* Gradien Warna Khas Tiap Platform */
+        .icon-ig {
+            background: linear-gradient(135deg, #f58529 0%, #dd2a7b 52%, #8134af 100%);
+        }
+        .icon-tiktok {
+            background: linear-gradient(135deg, #111827 0%, #1f2937 65%, #06b6d4 140%);
+        }
+        .icon-x {
+            background: linear-gradient(135deg, #0f172a 0%, #334155 100%);
+        }
+        .icon-wattpad {
+            background: linear-gradient(135deg, #ff6b00 0%, #ff4500 100%);
+        }
+        .icon-custom {
+            background: linear-gradient(135deg, #0ea5e9 0%, #2563eb 100%);
+        }
+
+        .btn-text-group {
+            display: flex;
+            flex-direction: column;
+            min-width: 0;
+        }
+
+        .btn-title {
+            font-size: clamp(0.95rem, 3.6vw, 1.04rem);
+            font-weight: 700;
+            color: #0c243c;
+            line-height: 1.25;
+        }
+
+        .btn-subtitle {
+            font-size: clamp(0.76rem, 2.9vw, 0.83rem);
+            font-weight: 500;
+            color: #3b638c;
+            white-space: nowrap;
+            overflow: hidden;
+            text-overflow: ellipsis;
+        }
+
+        .btn-arrow {
+            flex-shrink: 0;
+            width: 32px;
+            height: 32px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #3b638c;
+            background: rgba(255, 255, 255, 0.55);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition:
+                transform 0.35s var(--ease-spring),
+                background 0.3s ease,
+                color 0.3s ease;
+        }
+
+        /* =========================================================================
+           5. TEKS KUTIPAN BERGANTIAN DINAMIS (MENDUKUNG JUMLAH TEKS TAK TERBATAS)
+           Cukup tambah/hapus tag <p class="quote-item"> di HTML, transisi & titik
+           indikator akan menyesuaikan jumlahnya secara otomatis!
+           ========================================================================= */
+        .quote-footer {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            max-width: 540px;
+            margin-top: 1.5rem;
+        }
+
+        .liquid-quote-pill {
+            position: relative;
+            width: 100%;
+            padding: 1rem 1.35rem;
+            border-radius: 26px;
+            background: rgba(255, 255, 255, 0.68);
+            background: linear-gradient(135deg, rgba(255, 255, 255, 0.66) 0%, rgba(255, 255, 255, 0.3) 100%);
+            backdrop-filter: blur(22px) saturate(175%);
+            -webkit-backdrop-filter: blur(22px) saturate(175%);
+            border-top: 1.5px solid rgba(255, 255, 255, 0.92);
+            border-left: 1.5px solid rgba(255, 255, 255, 0.82);
+            border-right: 1px solid rgba(255, 255, 255, 0.35);
+            border-bottom: 1px solid rgba(255, 255, 255, 0.35);
+            box-shadow:
+                0 12px 28px -6px rgba(14, 65, 118, 0.12),
+                inset 0 2px 12px rgba(255, 255, 255, 0.8);
+            text-align: center;
+            cursor: pointer;
+            user-select: none;
+            transition: transform 0.35s var(--ease-spring), box-shadow 0.35s var(--ease-liquid);
+        }
+
+        @media (hover: hover) {
+            .liquid-quote-pill:hover {
+                transform: translateY(-2px);
+                box-shadow:
+                    0 16px 32px -6px rgba(14, 65, 118, 0.15),
+                    inset 0 2px 14px rgba(255, 255, 255, 0.9);
+            }
+        }
+
+        .liquid-quote-pill:active {
+            transform: scale(0.985);
+        }
+
+        /* Wadah Tumpukan Teks (CSS Grid Stack agar tinggi otomatis menyesuaikan kalimat terpanjang) */
+        .quotes-list {
+            display: grid;
+            grid-template-areas: "stack";
+            align-items: center;
+            justify-items: center;
+            min-height: 3.6rem;
+        }
+
+        .quote-item {
+            grid-area: stack;
+            font-size: clamp(0.84rem, 3.2vw, 0.96rem);
+            font-weight: 500;
+            font-style: italic;
+            line-height: 1.55;
+            color: #0f2942;
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+            transform: translateY(12px) scale(0.97);
+            filter: blur(4px);
+            transition:
+                opacity 0.65s var(--ease-liquid),
+                transform 0.65s var(--ease-liquid),
+                filter 0.65s var(--ease-liquid),
+                visibility 0.65s;
+            will-change: opacity, transform;
+        }
+
+        /* Fallback CSS-only jika JavaScript nonaktif: kalimat pertama tetap tampil rapi */
+        .quote-item:first-child:not(.is-hidden),
+        .quote-item.is-active {
+            opacity: 1;
+            visibility: visible;
+            pointer-events: auto;
+            transform: translateY(0) scale(1);
+            filter: blur(0);
+        }
+
+        /* Saat berganti keluar */
+        .quote-item.is-leaving {
+            opacity: 0;
+            visibility: hidden;
+            transform: translateY(-12px) scale(0.97);
+            filter: blur(4px);
+        }
+
+        /* Indikator Titik Dinamis (Terbuat otomatis sesuai jumlah kutipan) */
+        .quote-dots {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            justify-content: center;
+            gap: 0.45rem;
+            margin-top: 0.7rem;
+        }
+
+        .q-dot {
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            padding: 0;
+            border: none;
+            border-radius: 9999px;
+            background-color: rgba(15, 41, 66, 0.25);
+            cursor: pointer;
+            transition:
+                width 0.45s var(--ease-spring),
+                background-color 0.4s var(--ease-liquid),
+                transform 0.3s ease;
+        }
+
+        .q-dot:hover {
+            background-color: rgba(2, 132, 199, 0.65);
+            transform: scale(1.2);
+        }
+
+        .q-dot.is-active {
+            width: 22px;
+            background-color: #0284c7;
+            box-shadow: 0 0 8px rgba(2, 132, 199, 0.45);
+        }
+
+        /* =========================================================================
+           6. PENYESUAIAN RESPONSIF EKSTRA (LAYAR SANGAT KECIL & LANDSCAPE)
+           ========================================================================= */
+        @media (max-width: 360px) {
+            .liquid-card {
+                padding: 1.35rem 1.05rem;
+                border-radius: 28px;
+            }
+            .liquid-link-btn {
+                padding: 0.65rem 0.85rem;
+                min-height: 56px;
+                border-radius: 18px;
+            }
+            .btn-icon-box {
+                width: 38px;
+                height: 38px;
+                border-radius: 12px;
+            }
+        }
+
+        @media (max-height: 640px) and (orientation: landscape) {
+            body {
+                justify-content: flex-start;
+                gap: 1.25rem;
+            }
+            .main-wrapper {
+                margin: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- =====================================================================
+         LATAR BELAKANG LANGIT (AWAN & CAHAYA MATAHARI)
+         ===================================================================== -->
+    <div class="sky-backdrop" aria-hidden="true">
+        <div class="sun-aura"></div>
+        <div class="cloud cloud-1"></div>
+        <div class="cloud cloud-2"></div>
+        <div class="cloud cloud-3"></div>
+        <span class="glint"></span>
+        <span class="glint"></span>
+        <span class="glint"></span>
+        <span class="glint"></span>
+    </div>
+
+    <!-- =====================================================================
+         KARTU UTAMA PROFIL (iOS LIQUID GLASS)
+         ===================================================================== -->
+    <main class="main-wrapper">
+        <section class="liquid-card" aria-label="Profil Dimas Alfarisky L.">
+
+            <!-- Ikon Awan & Cahaya -->
+            <div class="sky-emblem" aria-hidden="true">
+                <svg width="30" height="30" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round">
+                    <path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" fill="rgba(56, 189, 248, 0.2)"/>
+                    <path d="M12 3v1M18.36 5.64l-.7.7M21 12h-1M5.64 5.64l.7.7"/>
+                </svg>
+            </div>
+
+            <!-- Nama Lengkap (Ukuran Besar & Font Fun 'Fredoka') -->
+            <h1 class="profile-name">Dimas Alfarisky L.</h1>
+
+            <!-- Username di Bawah Nama -->
+            <div>
+                <span class="username-pill">
+                    <span class="status-dot" aria-hidden="true"></span>
+                    <span>dimsky_ld</span>
+                </span>
+            </div>
+
+            <!-- =============================================================
+                 PANDUAN EDIT & TAMBAH TOMBOL LINK DI MASA DEPAN:
+                 - Cukup ganti teks di dalam `href="..."` untuk mengubah tujuan link.
+                 - Untuk menambah tombol baru, salin (copy) salah satu blok
+                   `<a href="..." ...>...</a>` di bawah ini, lalu tempel (paste)
+                   di baris baru sebelum tag penutup `</nav>`.
+                 ============================================================= -->
+            <nav class="links-list" aria-label="Tautan Media Sosial">
+
+                <!-- 1. TOMBOL INSTAGRAM -->
+                <!-- 4. TOMBOL WATTPAD -->
+                <a href="https://dimskyld.github.io/countdown/" target="_blank" rel="noopener noreferrer" class="liquid-link-btn">
+                    <div class="btn-left">
+                        <div class="btn-icon-box icon-wattpad" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M21.46 5.23c-1.18-.94-2.85-.74-3.79.44l-3.48 4.38-1.42-3.65c-.52-1.34-2.02-2-3.36-1.48-.65.25-1.16.75-1.43 1.38L5.6 11.83 4.3 7.72C3.86 6.34 2.38 5.58 1 6.02c-1.38.44-2.14 1.92-1.7 3.3l2.68 8.46c.35 1.11 1.37 1.87 2.53 1.89h.05c1.14 0 2.16-.72 2.54-1.8l2.14-6.06 1.56 4.02c.48 1.24 1.8 1.93 3.09 1.62.71-.17 1.32-.61 1.69-1.24l6.31-7.95c.94-1.18.74-2.85-.44-3.79z"/>
+                            </svg>
+                        </div>
+                        <div class="btn-text-group">
+                            <span class="btn-title">Wattpad</span>
+                            <span class="btn-subtitle">Upcoming Story</span>
+                        </div>
+                    </div>
+                    <span class="btn-arrow" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+                 <!-- 4. TOMBOL WATTPAD -->
+                <a href="https://www.wattpad.com/user/dimsky_ld" target="_blank" rel="noopener noreferrer" class="liquid-link-btn">
+                    <div class="btn-left">
+                        <div class="btn-icon-box icon-wattpad" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M21.46 5.23c-1.18-.94-2.85-.74-3.79.44l-3.48 4.38-1.42-3.65c-.52-1.34-2.02-2-3.36-1.48-.65.25-1.16.75-1.43 1.38L5.6 11.83 4.3 7.72C3.86 6.34 2.38 5.58 1 6.02c-1.38.44-2.14 1.92-1.7 3.3l2.68 8.46c.35 1.11 1.37 1.87 2.53 1.89h.05c1.14 0 2.16-.72 2.54-1.8l2.14-6.06 1.56 4.02c.48 1.24 1.8 1.93 3.09 1.62.71-.17 1.32-.61 1.69-1.24l6.31-7.95c.94-1.18.74-2.85-.44-3.79z"/>
+                            </svg>
+                        </div>
+                        <div class="btn-text-group">
+                            <span class="btn-title">Wattpad</span>
+                            <span class="btn-subtitle">Baca Karyaku</span>
+                        </div>
+                    </div>
+                    <span class="btn-arrow" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+                <a href="https://instagram.com/dimsky_ld" target="_blank" rel="noopener noreferrer" class="liquid-link-btn">
+                    <div class="btn-left">
+                        <div class="btn-icon-box icon-ig" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"/>
+                                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"/>
+                                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"/>
+                            </svg>
+                        </div>
+                        <div class="btn-text-group">
+                            <span class="btn-title">Instagram</span>
+                            <span class="btn-subtitle">@dimsky_ld</span>
+                        </div>
+                    </div>
+                    <span class="btn-arrow" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- 2. TOMBOL TIKTOK -->
+                <a href="https://tiktok.com/@dimsky_ld" target="_blank" rel="noopener noreferrer" class="liquid-link-btn">
+                    <div class="btn-left">
+                        <div class="btn-icon-box icon-tiktok" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M19.59 6.69a4.83 4.83 0 0 1-3.77-4.25V2h-3.45v13.67a2.89 2.89 0 0 1-5.2 1.74 2.89 2.89 0 0 1 2.31-4.64 2.93 2.93 0 0 1 .88.13V9.4a6.84 6.84 0 0 0-1-.05A6.33 6.33 0 0 0 5 20.1a6.34 6.34 0 0 0 10.86-4.43v-7a8.16 8.16 0 0 0 4.77 1.52v-3.4a4.85 4.85 0 0 1-1-.1z"/>
+                            </svg>
+                        </div>
+                        <div class="btn-text-group">
+                            <span class="btn-title">TikTok</span>
+                            <span class="btn-subtitle">@dimsky_ld</span>
+                        </div>
+                    </div>
+                    <span class="btn-arrow" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+
+                <!-- 3. TOMBOL X (TWITTER) -->
+                <a href="https://x.com/dimsky_ld" target="_blank" rel="noopener noreferrer" class="liquid-link-btn">
+                    <div class="btn-left">
+                        <div class="btn-icon-box icon-x" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="currentColor">
+                                <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z"/>
+                            </svg>
+                        </div>
+                        <div class="btn-text-group">
+                            <span class="btn-title">X (Twitter)</span>
+                            <span class="btn-subtitle">@dimsky_ld</span>
+                        </div>
+                    </div>
+                    <span class="btn-arrow" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+
+
+                <!-- =========================================================
+                     CONTOH TEMPLAT TOMBOL BARU (HAPUS TANDA KOMENTAR JIKA INGIN DIPAKAI):
+                <a href="https://link-tujuan-kamu.com" target="_blank" rel="noopener noreferrer" class="liquid-link-btn">
+                    <div class="btn-left">
+                        <div class="btn-icon-box icon-custom" aria-hidden="true">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                                <circle cx="12" cy="12" r="10"/><line x1="2" x2="22" y1="12" y2="12"/>
+                                <path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/>
+                            </svg>
+                        </div>
+                        <div class="btn-text-group">
+                            <span class="btn-title">Nama Platform Baru</span>
+                            <span class="btn-subtitle">Keterangan singkat</span>
+                        </div>
+                    </div>
+                    <span class="btn-arrow" aria-hidden="true">
+                        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M5 12h14"/><path d="m12 5 7 7-7 7"/>
+                        </svg>
+                    </span>
+                </a>
+                ========================================================= -->
+
+            </nav>
+        </section>
+    </main>
+
+    <!-- =====================================================================
+         BAGIAN PALING BAWAH: KUTIPAN BERGANTIAN OTOMATIS (MUDAH DIEDIT & DITAMBAH)
+         
+         PANDUAN MENAMBAH / MENGEDIT TEKS KUTIPAN DI MASA DEPAN:
+         1. Untuk menambah kalimat baru, cukup salin (copy) salah satu baris:
+            <p class="quote-item">"Teks kutipan baru kamu..."</p>
+            lalu tempel (paste) di baris baru di dalam <div id="quotes-list">.
+         2. Jumlah titik indikator & durasi rotasi otomatis menyesuaikan berapa
+            pun jumlah kalimat yang kamu masukkan (bisa 6, 10, 20, dst)!
+         ===================================================================== -->
+    <footer class="quote-footer">
+        <div id="quote-pill" class="liquid-quote-pill" role="region" aria-label="Kutipan Pilihan" title="Klik untuk ganti ke kutipan berikutnya">
+            
+            <!-- DAFTAR TEKS KUTIPAN (Tambah atau hapus baris <p> di sini) -->
+            <div class="quotes-list" id="quotes-list">
+                <p class="quote-item is-active">"Namamu Abadi Dalam Karyaku"</p>
+                <p class="quote-item">"Life After Just Friend Nyatanya Lebih Sakit Daripada Life After Break Up"</p>
+                <p class="quote-item">"Sejatinya Manusia Tak Pernah Bisa Melupakan Seseorang, Ia Hanya Bisa Menggantikannya"</p>
+                <p class="quote-item">"Mencintai Tak Harus Memiliki, Bisa Dengan Menjadi Teman Yang Baik Untuknya"</p>
+                <p class="quote-item">"Ikhlas Terkadang Terdengar Seperti Omong Kosong, Kita Seperti Dipaksa Untuk Merelakan"</p>
+                <p class="quote-item">"Aku Sanggup Melawan Sejuta Orang Yang Cinta Padamu, Namun Aku Kalah Telak Jika Melawan Satu Orang Yang Kamu Cintai"</p>
+                <p class="quote-item">"Aku Tak Tahu Akan Sejauh Apa Perjalananmu Nanti,Tapi Jika Suatu Hari Nanti Kamu Tiba Di Tempat Yang Kamu Impikan, Semoga Kamu Tahu Kalau Ada Seseorang Dari Kejauhan Yang Ikut Bangga Melihatmu"</p>
+                <!-- TEMPEL BARIS <p class="quote-item">"Teks baru..."</p> DI SINI UNTUK MENAMBAH -->
+            </div>
+
+            <!-- Wadah Titik Indikator (Otomatis dibuat sesuai jumlah kutipan di atas) -->
+            <div class="quote-dots" id="quote-dots" aria-label="Navigasi Kutipan"></div>
+        </div>
+    </footer>
+
+    <!-- =====================================================================
+         MESIN ROTASI KUTIPAN DINAMIS
+         Mendukung jumlah kutipan berapapun, berjalan mulus di semua browser
+         & pratinjau tanpa bergantung pada hitungan persen CSS yang kaku.
+         ===================================================================== -->
+    <script>
+        (function initDynamicQuotes() {
+            var DURASI_GANTI_MS = 4200; // Ganti angka ini jika ingin lebih cepat/lambat (4200 = 4,2 detik)
+
+            var pill = document.getElementById("quote-pill");
+            var list = document.getElementById("quotes-list");
+            var dotsWrap = document.getElementById("quote-dots");
+            if (!pill || !list || !dotsWrap) return;
+
+            var items = Array.prototype.slice.call(list.querySelectorAll(".quote-item"));
+            var total = items.length;
+            if (total === 0) return;
+
+            var currentIndex = 0;
+            var timerId = null;
+
+            // Buat titik indikator otomatis sebanyak jumlah <p class="quote-item">
+            dotsWrap.innerHTML = "";
+            var dots = items.map(function (_, idx) {
+                var dot = document.createElement("button");
+                dot.type = "button";
+                dot.className = "q-dot" + (idx === 0 ? " is-active" : "");
+                dot.setAttribute("aria-label", "Kutipan ke-" + (idx + 1));
+                dot.addEventListener("click", function (e) {
+                    e.stopPropagation();
+                    goToQuote(idx);
+                    restartTimer();
+                });
+                dotsWrap.appendChild(dot);
+                return dot;
+            });
+
+            // Pastikan kondisi awal konsisten
+            items.forEach(function (el, idx) {
+                if (idx === 0) {
+                    el.classList.add("is-active");
+                    el.classList.remove("is-hidden", "is-leaving");
+                } else {
+                    el.classList.add("is-hidden");
+                    el.classList.remove("is-active", "is-leaving");
+                }
+            });
+
+            // Fungsi pindah ke kutipan tertentu dengan transisi halus
+            function goToQuote(nextIndex) {
+                if (total <= 1 || nextIndex === currentIndex) return;
+
+                var prevEl = items[currentIndex];
+                var nextEl = items[nextIndex];
+
+                // Animasi keluar kutipan lama
+                prevEl.classList.remove("is-active");
+                prevEl.classList.add("is-leaving", "is-hidden");
+
+                // Siapkan kutipan baru dari bawah lalu munculkan halus
+                nextEl.classList.remove("is-leaving", "is-hidden");
+                void nextEl.offsetWidth; // Force reflow agar transisi CSS selalu terpicu
+                nextEl.classList.add("is-active");
+
+                // Perbarui titik indikator aktif
+                if (dots[currentIndex]) dots[currentIndex].classList.remove("is-active");
+                if (dots[nextIndex]) dots[nextIndex].classList.add("is-active");
+
+                currentIndex = nextIndex;
+            }
+
+            function nextQuote() {
+                goToQuote((currentIndex + 1) % total);
+            }
+
+            function restartTimer() {
+                if (timerId) clearInterval(timerId);
+                if (total > 1) {
+                    timerId = setInterval(nextQuote, DURASI_GANTI_MS);
+                }
+            }
+
+            // Klik area kotak kutipan untuk lompat ke kalimat berikutnya
+            pill.addEventListener("click", function () {
+                nextQuote();
+                restartTimer();
+            });
+
+            // Jeda sementara jika tab browser tidak aktif agar hemat baterai
+            document.addEventListener("visibilitychange", function () {
+                if (document.hidden) {
+                    if (timerId) clearInterval(timerId);
+                } else {
+                    restartTimer();
+                }
+            });
+
+            // Mulai rotasi otomatis segera
+            restartTimer();
+        })();
+    </script>
+</body>
+  </html>
